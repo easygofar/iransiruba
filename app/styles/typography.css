@@ -1,0 +1,202 @@
+/* Typography roles use the local fonts registered in app/layout.tsx. */
+
+@utility siruba-display {
+  font-family: var(--font-lalezar), sans-serif;
+  font-size: 1.5rem;
+  /* font-size: 1.5rem; */
+  font-weight: 400;
+  line-height: 1.6;
+  /* line-height: 1.2; */
+  letter-spacing: normal;
+
+  @media (width >=64rem) {
+    font-size: 1.7rem;
+  }
+}
+
+@utility siruba-heading {
+  font-family: var(--font-lalezar), sans-serif;
+  font-size: 1.0rem;
+  /* font-size: 1.0rem; */
+  font-weight: 400;
+  line-height: 1.7;
+  /* line-height: 1.3; */
+  letter-spacing: normal;
+
+  @media (width >=48rem) {
+    font-size: 1.2rem;
+  }
+}
+
+@utility siruba-subheading {
+  font-family: var(--font-lalezar), sans-serif;
+  font-size: 0.7rem;
+  /* font-size: 0.70rem; */
+  font-weight: 400;
+  line-height: 1.8;
+  /* line-height: 1.3; */
+  letter-spacing: normal;
+
+  @media (width >=48rem) {
+    font-size: 0.95rem;
+  }
+}
+
+@utility siruba-lead {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 2.2;
+  letter-spacing: normal;
+
+  @media (width >=48rem) {
+    font-size: 1.125rem;
+  }
+}
+
+@utility siruba-body {
+  font-family: var(--font-vazirmatn), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 2.2;
+  letter-spacing: normal;
+  color: #222;
+
+  @media (width >=48rem) {
+    font-size: 1rem;
+  }
+}
+
+@utility siruba-small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: normal;
+
+  @media (width >=48rem) {
+    font-size: 0.875rem;
+  }
+}
+
+@utility siruba-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.8;
+  letter-spacing: normal;
+
+  @media (width >=48rem) {
+    font-size: 0.875rem;
+  }
+}
+
+@utility siruba-number {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+
+  @media (width >=48rem) {
+    font-size: 2.125rem;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-lalezar), sans-serif;
+}
+
+/* Existing project integration, enabled only on the main wrapper.
+   Unlayered scoped rules intentionally supersede legacy responsive type classes.
+   No color, spacing, sizing, positioning, visibility or interaction properties.
+   The footer keeps its existing sizing rules and uses the site-wide font faces. */
+.siruba-typography {
+  @apply siruba-body;
+}
+
+/* Legacy non-semantic text containers, including product specs and descriptions. */
+.siruba-typography :where([class~="text-reg"], [class~="text-base"], [class~="text-lg"], [class~="text-xlg"]) {
+  @apply siruba-body;
+}
+
+.siruba-typography :where([class~="text-xs"], [class~="text-sm"], [class~="text-xm"], [class~="text-[9px]"], [class~="text-[10px]"], [class~="text-[10.5px]"], [class~="text-[11px]"], [class~="text-[12px]"], [class~="text-[13px]"]) {
+  @apply siruba-small;
+}
+
+.siruba-typography :where(p, address, blockquote, td, dd, input:not([type="submit"]):not([type="button"]), textarea, select) {
+  @apply siruba-body;
+}
+
+.siruba-typography :where(h1) {
+  @apply siruba-display;
+}
+
+.siruba-typography :where(h2) {
+  @apply siruba-heading;
+}
+
+.siruba-typography :where(h3, h4, h5, h6) {
+  @apply siruba-subheading;
+}
+
+.siruba-typography :where(figcaption, small) {
+  @apply siruba-small;
+}
+
+.siruba-typography :where(button, label, legend, th, input[type="submit"], input[type="button"], [role="tab"]) {
+  @apply siruba-label;
+}
+
+/* Navigation keeps compact, readable labels even where nested legacy sizes exist. */
+.siruba-typography :where(nav a, nav button, nav li, nav span, nav strong) {
+  @apply siruba-label;
+}
+
+.siruba-typography :where(nav h2) {
+  @apply siruba-subheading;
+}
+
+.siruba-typography :where(nav p) {
+  @apply siruba-small;
+}
+
+.siruba-typography :where(strong, b) {
+  font-weight: 600;
+}
+
+/* Explicit roles take precedence over the semantic defaults above. */
+.siruba-typography .siruba-display {
+  @apply siruba-display;
+}
+
+.siruba-typography .siruba-heading {
+  @apply siruba-heading;
+}
+
+.siruba-typography .siruba-subheading {
+  @apply siruba-subheading;
+}
+
+.siruba-typography .siruba-lead {
+  @apply siruba-lead;
+}
+
+.siruba-typography .siruba-body {
+  @apply siruba-body;
+}
+
+.siruba-typography .siruba-small {
+  @apply siruba-small;
+}
+
+.siruba-typography .siruba-label {
+  @apply siruba-label;
+}
+
+.siruba-typography .siruba-number {
+  @apply siruba-number;
+}

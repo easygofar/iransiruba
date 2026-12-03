@@ -1,5 +1,3 @@
-import { title } from "process";
-
 export const machines = [
   {
     id: "1",
@@ -1239,11 +1237,11 @@ export const machines = [
         downloads: [
           {
             label: "کاتالوگ",
-            link: "https://iransiruba.com/downloadس/DT828L_DM_20231013_s.pdf",
+            link: "https://iransiruba.com/downloads/DT828L_DM_20231013_s.pdf",
           },
           {
             label: "کتاب دستورالعمل و قطعات",
-            link: "https://iransiruba.com/downloadس/DT828L-instruction-book-parts-list_20231109.pdf",
+            link: "https://iransiruba.com/downloads/DT828L-instruction-book-parts-list_20231109.pdf",
           },
           {
             label: "لیست پارامترها",
@@ -3112,6 +3110,77 @@ export const machines = [
             label: "ابعاد بسته بندی",
             value: "۱۱۷۰ × ۵۷۰ × ۱۳۰۰ میلی‌متر (عرض × عمق × ارتفاع)",
           },
+        ],
+      },
+    ],
+  },
+  {
+    id: "20",
+    farsi: "سرکیسه دوز",
+    category: "Portable Bag Closer",
+    category_title: "",
+    sub_menu_url: "/products",
+    main_image: "portable_bag_closer_AA-6-50_60HZ.png",
+    brand: "سیروبا",
+    general_description: [],
+    resources: [
+      {
+        id: "R19_001",
+        title: "AA-6-50",
+        downloads: [
+          {
+            label: "کاتالوگ",
+            link: "https://siruba.com/download/aa-dm/",
+          },
+          {
+            label: "کتاب دستورالعمل",
+            link: "https://siruba.com/en/download/aa-6-instruction-book",
+          },
+          {
+            label: "لیست قطعات",
+            link: "https://siruba.com/en/download/aa_parts-list/",
+          },
+        ],
+      },
+    ],
+    models: [
+      {
+        id: "38",
+        resource_id: "R18_001",
+        title: "AA-6-50",
+        detail:
+          "دمپا دوز-فول اتومات-دوخت در یک مرحله-سایز XS تا 5XL-80 تا 120 تی شرت در ساعت-دمپا دوز-تشخیص لب پارچه-تشخیص تقاطع دوخت-تشخیص همپوشانی بخیه-مناسب برای دوخت دایره وار و سردوزی شده",
+        full_name: "AA-6-50/60HZ220-250V/250-270V",
+        image: "automtic_ASC-TBH200.png",
+        sub_category: "دمپا دوز",
+        menu_note: "",
+        description:
+          "چرخ خیاطی صنعتی دمپا دوز سیروبا مدل ASC-TBH200 مناسب دوخت لبه پایین تی شرت و لباس بطور فول اتومات طراحی شده. چرخ راهنما کار اپراتور را شبیه سازی میکند. یک اپراتور میتواند همزمان با دو چرخ کار کند. دارای سیستم تنظیم خودکار برای دوخت تی شرت از سایز XS تا سایز 5XL می باشد. این چرخ خیاطی دارای سرعت بالای دوخت می باشد و میتواند پشت و روی محل را بدوزد. نیاز به تنظیم دستی اول دوخت با آخر دوخت ندارد.",
+        functions: ["10"],
+
+        info: [
+          { id: "v3", label: "عرض بخیه", value: "30 ~ 15 میلیمتر" },
+          { id: "v1", label: "طول بخیه", value: "4.5 ~ 0.3 میلیمتر" },
+          {
+            id: "v2",
+            label: "فاصله سوزن ها",
+            value: "6.4 – 4.8 – 4.0",
+          },
+          {
+            id: "v4",
+            label: "تعداد دوخت",
+            value: "80 ~ 120 عدد لباس در ساعت",
+          },
+          {
+            id: "v41",
+            label: "تشخیص اتومات سایز لباس",
+            value: "دارد",
+          },
+          { id: "v42", label: "تشخیص تقاطع بخیه", value: "دارد" },
+          { id: "v43", label: "تشخیص همپوشانی بخیه", value: "دارد" },
+          { id: "v44", label: "تشخیص لبه لباس", value: "دارد" },
+          { id: "v45", label: "شماره سوزن", value: "UY128" },
+          { id: "v5", label: "تعداد بخیه در دقیقه", value: " 4500" },
         ],
       },
     ],

@@ -6,19 +6,18 @@ import GoogleAnalytics from "./GoogleAnalytics";
 // import { CiFacebook, CiInstagram } from "react-icons/ci";
 import { CiInstagram } from "react-icons/ci";
 import "./global.css";
-const myFont = localFont({
-  src: [
-    {
-      path: "./iranyekanwebregular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./iranyekanwebbold.woff2",
-      weight: "600",
-      style: "bold",
-    },
-  ],
+const vazirmatn = localFont({
+  src: "./fonts/Vazirmatn-VariableFont_wght.ttf",
+  variable: "--font-vazirmatn",
+  weight: "100 900",
+  display: "swap",
+});
+
+const lalezar = localFont({
+  src: "./fonts/Lalezar-Regular.ttf",
+  variable: "--font-lalezar",
+  weight: "400",
+  display: "swap",
 });
 
 export const metadata = {
@@ -58,7 +57,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
     <html
       lang="fa"
       dir="rtl"
-      className={`${myFont.className} text-right text-reg antialiased`}
+      className={`${vazirmatn.className} ${lalezar.variable} text-right text-reg antialiased`}
     >
       <head>
         <link
@@ -96,20 +95,20 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
         />
         <GoogleAnalytics />
       </head>
-      <body className="sm:leading-8 leading-6 font-extralight">
+      <body className="sm:leading-8 leading-6">
 
-        <main className="relative bg-[#ffffff] min-h-screen flex flex-col items-center p-0 m-0 w-full">
+        <main className="siruba-typography relative bg-[#ffffff] min-h-screen flex min-w-0 max-w-full flex-col items-center p-0 m-0 w-full">
           <div className="relative w-full h-10 bg-[#000000] p-0 m-0 flex justify-center">
             <div className="absolute top-0 z-100 xl:w-312.5 sm:w-[85%] w-[96%]  h-10 bg-[#000000] flex flex-row sm:justify-end justify-center items-center m-0 p-0">
               <TopHeaderInto />
             </div>
             <div className="absolute z-310 w-full top-0 h-10 flex justify-center shadow-bottom"></div>
           </div>
-          <section className="relative xl:w-312.5 sm:w-[85%] w-[96%] flex flex-col items-center">
+          <section className="relative w-[96%] min-w-0 max-w-full flex flex-col items-center sm:w-[85%] xl:w-312.5">
             <MenuResponsive />
 
-            <section className="w-full mb-10 p-1 bg-white shadow-md">
-              <div className="w-full flex flex-col z-50">{children}</div>
+            <section className="mb-10 w-full min-w-0 max-w-full bg-white p-1 shadow-md">
+              <div className="z-50 flex w-full min-w-0 max-w-full flex-col">{children}</div>
             </section>
           </section>
         </main>

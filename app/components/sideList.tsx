@@ -138,7 +138,7 @@ const SideList = ({ machines }: Props) => {
 			aria-label="دسته‌بندی چرخ‌های خیاطی صنعتی"
 			className="hidden lg:block"
 		>
-			<div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+			<div className="overflow-hidden rounded-2xl border border-slate-200 bg-white drop-shadow-xl">
 				<header className="px-4 pb-4 pt-5">
 					<div className="mb-2 flex items-center justify-center gap-2">
 						<span

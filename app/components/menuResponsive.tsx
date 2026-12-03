@@ -14,7 +14,6 @@ import { Bars, Close } from "../components/menu/signs";
 const MenuResponsive = () => {
   const [isOpen, setIsOpen] = useState(false); // this toggles icon for mobile menu
   const [isMobileMenu, setIsMobileMenu] = useState(false);
-  const [isSubMenuOpen, setIsSubMenuOpen] = useState(null);
   const [productSubMenus, setProductSubMenus] = useState(null as any);
   const menuElement = useRef<HTMLUListElement>(null);
   const router = useRouter();
@@ -31,6 +30,25 @@ const MenuResponsive = () => {
     else if (pathName.includes("contact")) setBottomBar(5);
     else setBottomBar(0);
   }, [pathName]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1024px)");
+    const syncMenuMode = () => {
+      const isMobile = !media.matches;
+      setIsMobileMenu(isMobile);
+      setIsOpen(false);
+      if (media.matches) {
+        menuElement.current?.classList.remove("hidden", "invisible");
+        menuElement.current?.classList.add("visible");
+      } else {
+        menuElement.current?.classList.add("hidden", "invisible");
+        closeAllSubMenus();
+      }
+    };
+    syncMenuMode();
+    media.addEventListener("change", syncMenuMode);
+    return () => media.removeEventListener("change", syncMenuMode);
+  }, []);
 
   const handleRoute = (url: string) => {
     router.replace(url);
@@ -122,23 +140,34 @@ const MenuResponsive = () => {
       menuElement.current?.querySelectorAll(".porduct-details");
 
     if (!porduct_details) return;
+    menuElement.current
+      ?.querySelectorAll(".mobile-submenu-selected")
+      .forEach((item) => item.classList.remove("mobile-submenu-selected", "bg-slate-200", "!bg-slate-200", "bg-slate-300", "!bg-slate-300"));
+    menuElement.current
+      ?.querySelectorAll(".product-category-selected")
+      .forEach((item) => item.classList.remove("product-category-selected", "bg-slate-100", "!bg-slate-100", "bg-slate-300", "!bg-slate-300"));
     porduct_details.forEach((submenu: any) => {
       submenu.classList.add("hidden");
-      submenu.classList.remove("block");
+      submenu.classList.remove("block", "visible");
+      submenu.classList.add("invisible");
+      submenu.style.removeProperty("top");
+      submenu.style.removeProperty("max-height");
     });
+
+    menuElement.current
+      ?.querySelectorAll(".product-details-toggle")
+      .forEach((button) => button.setAttribute("aria-expanded", "false"));
 
     if (!iconsMore) return;
     iconsMore.forEach((icon: any) => {
       icon.classList.remove("hidden");
-      icon.classList.add("block");
     });
 
     if (!iconsLess) return;
     iconsLess.forEach((icon: any) => {
       icon.classList.add("hidden");
-      icon.classList.remove("block");
     });
-    setIsSubMenuOpen(null);
+    setProductSubMenus(null);
   };
 
   const closeProductSubMenus = () => {
@@ -152,57 +181,92 @@ const MenuResponsive = () => {
       if (!iconsMore) return;
       iconsMore.forEach((icon: any) => {
         icon.classList.remove("hidden");
-        icon.classList.add("block");
       });
       if (!iconsLess) return;
       iconsLess.forEach((icon: any) => {
         icon.classList.add("hidden");
-        icon.classList.remove("block");
       });
     }
   };
 
   const handleProductMouseOver = (e: any) => {
     e.stopPropagation();
-    if (isMobileMenu) {
-      if (!isSubMenuOpen) {
-        //sub menu closed
-        e.preventDefault();
-        setIsSubMenuOpen(e.currentTarget); // sub menu opened
-      } else if (isSubMenuOpen !== e.currentTarget) {
-        e.preventDefault();
-        setIsSubMenuOpen(null);
-      } else {
-        closeMainMobileMenu();
-        closeAllSubMenus();
-        setIsSubMenuOpen(null);
-      }
-    }
     const target = e.currentTarget.closest("li");
     const productSubMenuElement = target.querySelector("ul");
     const icons = target.querySelectorAll(".icon");
+    menuElement.current
+      ?.querySelectorAll(".product-category-selected")
+      .forEach((item) => item.classList.remove("product-category-selected", "bg-slate-100", "!bg-slate-100", "bg-slate-300", "!bg-slate-300"));
     closeProductSubMenus();
     if (productSubMenuElement !== null) {
+      if (window.matchMedia("(max-width: 1023px)").matches) {
+        target.classList.add("product-category-selected", "bg-slate-100", "!bg-slate-100");
+        productSubMenuElement.style.removeProperty("top");
+        productSubMenuElement.style.removeProperty("max-height");
+      } else {
+        productSubMenuElement.style.removeProperty("top");
+        productSubMenuElement.style.removeProperty("max-height");
+      }
       productSubMenuElement.classList.remove("hidden");
       productSubMenuElement.classList.remove("invisible");
       productSubMenuElement.classList.add("block");
       productSubMenuElement.classList.add("visible");
-      icons[0].classList.remove("block");
       icons[0].classList.add("hidden");
       icons[1].classList.remove("hidden");
-      icons[1].classList.add("block");
       setProductSubMenus(productSubMenuElement);
     }
   };
 
+  const toggleProductDetails = (e: any) => {
+    e.stopPropagation();
+    e.preventDefault();
+    const target = e.currentTarget.closest("li");
+    const productDetails = target?.querySelector(".porduct-details");
+    if (!productDetails) return;
+
+    const isOpen = !productDetails.classList.contains("hidden");
+    closeProductDetailSubMenus(e);
+    if (isOpen) return;
+
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      target.classList.add("product-category-selected", "bg-slate-100", "!bg-slate-100");
+    }
+    productDetails.classList.remove("hidden", "invisible");
+    productDetails.classList.add("block", "visible");
+    target
+      .querySelectorAll(".product-details-toggle")
+      .forEach((button: Element) => button.setAttribute("aria-expanded", "true"));
+    target.querySelector(".icon.more")?.classList.add("hidden");
+    target.querySelector(".icon.less")?.classList.remove("hidden");
+  };
+
   const closeAllSubMenus = () => {
-    // close all submenus on mobile menu click
     const allSubMenus =
       menuElement.current?.querySelectorAll(".group-hover-block");
-    if (!allSubMenus) return;
-    allSubMenus.forEach((submenu: any) => {
-      submenu.classList.add("hidden");
+    allSubMenus?.forEach((submenu: any) => {
+      submenu.classList.add("hidden", "!hidden");
     });
+    menuElement.current
+      ?.querySelectorAll(".mobile-submenu-selected")
+      .forEach((item) => item.classList.remove("mobile-submenu-selected", "bg-slate-200", "!bg-slate-200", "bg-slate-300", "!bg-slate-300"));
+    menuElement.current
+      ?.querySelectorAll(".product-category-selected")
+      .forEach((item) => item.classList.remove("product-category-selected", "bg-slate-100", "!bg-slate-100", "bg-slate-300", "!bg-slate-300"));
+
+    const productDetails =
+      menuElement.current?.querySelectorAll(".porduct-details");
+    productDetails?.forEach((submenu: any) => {
+      submenu.classList.add("hidden");
+      submenu.classList.remove("block", "visible");
+      submenu.classList.add("invisible");
+      submenu.style.removeProperty("top");
+      submenu.style.removeProperty("max-height");
+    });
+
+    const iconsMore = menuElement.current?.querySelectorAll(".icon.more");
+    const iconsLess = menuElement.current?.querySelectorAll(".icon.less");
+    iconsMore?.forEach((icon: any) => icon.classList.remove("hidden"));
+    iconsLess?.forEach((icon: any) => icon.classList.add("hidden"));
   };
 
   const handleMenu = (e: any, level: string, childNumber?: number) => {
@@ -214,6 +278,7 @@ const MenuResponsive = () => {
     if (level === "1") {
       const target = e.currentTarget.closest(".group-hover-block");
       target.classList.add("hidden");
+      closeAllSubMenus();
 
       // if mobile then clear the main menu as well
       if (level === "1" && isMobileMenu) {
@@ -246,37 +311,48 @@ const MenuResponsive = () => {
       // if there is a sub menu then toggle it
       if (target) {
         if ([...target.classList].find((att) => att === "hidden")) {
+          siblings.forEach((sibling: any) =>
+            sibling.classList.remove("mobile-submenu-selected", "bg-slate-200", "!bg-slate-200", "bg-slate-300", "!bg-slate-300")
+          );
+          target.classList.remove("!hidden");
           target.classList.remove("hidden");
+          if (isMobileMenu) {
+            e.currentTarget.classList.add("mobile-submenu-selected", "bg-slate-200", "!bg-slate-200");
+          }
         } else {
           target.classList.add("hidden");
+          target.classList.add("!hidden");
+          e.currentTarget.classList.remove("mobile-submenu-selected", "bg-slate-200", "!bg-slate-200", "bg-slate-300", "!bg-slate-300");
         }
       }
-      setIsSubMenuOpen(null);
     }
   };
   return (
-    <header className="relative xl:w-312.5 w-[99%] flex justify-between items-center z-100 py-6 md:py-8">
+    <header className="relative z-100 flex w-full min-w-0 items-center justify-between gap-2 py-4 md:py-8 xl:w-312.5">
       <nav
         aria-label="Primary Menu"
-        className="flex justify-start items-center flex-wrap select-none"
+        className="relative z-110 flex min-w-0 flex-1 items-center select-none"
       >
-        <span
-          className="relative mx-1 md:hidden block p-0 mr-4 cursor-pointer animate-fade-in transition"
+        <button
+          type="button"
+          aria-label={isOpen ? "بستن منو" : "باز کردن منو"}
+          aria-expanded={isOpen}
+          className="relative z-120 inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-slate-900 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FA461C] lg:hidden"
           onClick={toggleMobileMenu}
         >
           {isOpen ? <Close /> : <Bars />}
-        </span>
+        </button>
         <ul
           ref={menuElement}
-          className="flex flex-col animate-fade-in md:h-15 h-auto md:flex-row absolute md:static md:translate-y-0 bg-white md:bg-transparent invisible md:visible top-17.5 md:shadow-none rounded-md mx-2 w-35"
+          className="absolute right-0 border border-slate-300 drop-shadow-xl top-[calc(100%+0.5rem)] z-110 flex w-[min(20rem,calc(100vw-2rem))] flex-col rounded-md bg-white shadow-lg invisible lg:flex lg:border-none lg:visible lg:static lg:z-auto lg:mx-2 lg:w-auto lg:translate-y-0 lg:flex-row lg:bg-transparent lg:shadow-none"
         >
           <li
             id="bar"
-            className="h-0.5 bg-red-500 -bottom-2 absolute md:block hidden transition-all duration-500"
+            className="h-0.5 bg-red-500 -bottom-2 absolute lg:block hidden transition-all duration-500"
           ></li>
           <li
             id="screen"
-            className="group-hover:bg-red-500/25 rounded-lg h-15 min-w-20 left-0 top-0 absolute md:block hidden transition-all duration-300"
+            className="group-hover:bg-red-500/25 rounded-lg h-15 min-w-20 left-0 top-0 absolute lg:block hidden transition-all duration-300"
           ></li>
           <li
             onClick={(e) => {
@@ -287,7 +363,7 @@ const MenuResponsive = () => {
               }
             }}
             onMouseOver={handleOnHoverMainMenu}
-            className={`relative border-slate-200 border-b bg-white md:bg-transparent p-2 text-sm sm:text-reg lg:text-lg md:border-none mx-1 sm:min-w-20 min-w-37.5 px-2 flex md:justify-center justify-start items-center cursor-pointer`}
+            className={`relative border-slate-200 border-b bg-white lg:bg-transparent p-2 text-sm sm:text-reg lg:text-lg lg:border-none mx-1 sm:min-w-20 min-w-37.5 px-2 flex lg:justify-center justify-start items-center cursor-pointer`}
           >
             خانه
           </li>
@@ -295,12 +371,11 @@ const MenuResponsive = () => {
             menuMainName="محصولات"
             subUrl="products"
             menuData={machines}
-            closeAllSubMenus={closeAllSubMenus}
-            closeProductDetailSubMenus={closeProductDetailSubMenus}
             closeMainMobileMenu={closeMainMobileMenu}
             handleMenu={handleMenu}
-            handleOnHoverMainMenu={handleOnHoverMainMenu}
             handleProductMouseOver={handleProductMouseOver}
+            toggleProductDetails={toggleProductDetails}
+            closeProductDetailSubMenus={closeProductDetailSubMenus}
             setIsOpen={setIsOpen}
           />
 
@@ -308,12 +383,11 @@ const MenuResponsive = () => {
             menuMainName="سیروبا"
             subUrl="/"
             menuData={siruba_menu}
-            closeAllSubMenus={closeAllSubMenus}
-            closeProductDetailSubMenus={closeProductDetailSubMenus}
             closeMainMobileMenu={closeMainMobileMenu}
             handleMenu={handleMenu}
-            handleOnHoverMainMenu={handleOnHoverMainMenu}
             handleProductMouseOver={handleProductMouseOver}
+            toggleProductDetails={toggleProductDetails}
+            closeProductDetailSubMenus={closeProductDetailSubMenus}
             setIsOpen={setIsOpen}
           />
 
@@ -326,7 +400,8 @@ const MenuResponsive = () => {
               }
             }}
             onMouseOver={handleOnHoverMainMenu}
-            className={`relative border-slate-200 border-b bg-white md:bg-transparent p-2 text-sm sm:text-reg lg:text-lg md:border-none mx-1 sm:min-w-20 min-w-37.5 px-2 flex md:justify-center justify-start items-center cursor-pointer`}
+            // className={`lger`}
+            className={`group/menuitem relative flex-wrap border-slate-200 border-b bg-white lg:bg-transparent p-2 text-sm sm:text-reg lg:text-lg lg:border-none mx-1 sm:min-w-25 min-w-37.5 px-2 flex lg:justify-center justify-start items-center cursor-pointer`}
           >
             کاتالوگ‌ها
           </li>
@@ -340,7 +415,8 @@ const MenuResponsive = () => {
               }
             }}
             onMouseOver={handleOnHoverMainMenu}
-            className={`relative border-slate-200 border-b bg-white md:bg-transparent p-2 text-sm sm:text-reg lg:text-lg md:border-none mx-1 sm:min-w-20 min-w-37.5 px-2 flex md:justify-center justify-start items-center cursor-pointer`}
+            // className={`lger`}
+            className={`group/menuitem relative flex-wrap border-slate-200 border-b bg-white lg:bg-transparent p-2 text-sm sm:text-reg lg:text-lg lg:border-none mx-1 sm:min-w-25 min-w-37.5 px-2 flex lg:justify-center justify-start items-center cursor-pointer`}
           >
             پشتیبانی
           </li>
@@ -354,17 +430,19 @@ const MenuResponsive = () => {
               }
             }}
             onMouseOver={handleOnHoverMainMenu}
-            className={`relative border-slate-200 border-b bg-white md:bg-transparent p-2 text-sm sm:text-reg lg:text-lg md:border-none mx-1 sm:min-w-20 min-w-37.5 px-2 flex md:justify-center justify-start items-center cursor-pointer`}
+            // className={`lger`}
+            className={`group/menuitem relative flex-wrap border-slate-200 border-b bg-white lg:bg-transparent p-2 text-sm sm:text-reg lg:text-lg lg:border-none mx-1 sm:min-w-25 min-w-37.5 px-2 flex lg:justify-center justify-start items-center cursor-pointer`}
+
           >
             تماس
           </li>
         </ul>
       </nav>
-      <div className="md:py-0 w-[60%] flex justify-end select-none">
+      <div className="flex w-auto shrink-0 justify-end select-none md:w-[60%] md:py-0">
         <Link href="/">
           <Image
             src={logoImage}
-            className="object-cover h-auto lg:w-75 md:w-62.5 sm:w-45 w-37.5"
+            className="h-auto w-32 object-contain sm:w-45 md:w-62.5 lg:w-75"
             alt=" لوگوی نمایندگی انحصاری چرخ خیاطی های صنعتی سیروبا در ایران "
             priority={true}
           />

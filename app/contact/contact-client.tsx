@@ -117,38 +117,38 @@ const ContactClient = () => {
               تماس با شرکت ایران سیروبا
             </h2>
 
-            <div className="relative text-reg sm:my-4 my-2 sm:mt-8 mt-4 flex sm:justify-bwetween sm:items-stretch w-full flex-wrap px-2 md:px-0">
-              <div className="group grow shadow flex md:flex-col mb-2 py-2 items-center md:justify-center gap-2 sm:w-1/2 md:w-1/4 mx-1 w-[98%] bg-slate-200 hover:bg-indigo-100 hover:rounded-lg hover:font-bold">
+            <div className="relative my-4 grid w-full grid-cols-1 gap-3 px-2 text-reg sm:mt-8 sm:grid-cols-2 lg:grid-cols-4 md:px-0">
+              <div className="group flex min-w-0 w-full items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 shadow-sm transition-colors hover:border-blue-200 hover:bg-blue-50/60 md:min-h-40 md:flex-col md:justify-center md:gap-2 md:px-3 md:py-5">
                 <Icon name="placeholder.svg" />
-                <address className="md:py-4 px-2 text-right md:text-center text-reg">
+                <address className="min-w-0 px-2 text-right text-reg md:py-4 md:text-center">
                   تهران – خیابان جمهوری <br /> ساختمان سجاد - پلاک 945
                 </address>
               </div>
 
-              <div className="group grow shadow flex md:flex-col mb-2 py-2 items-center md:justify-center gap-2 sm:w-1/2 md:w-1/4 mx-1 w-[98%] bg-slate-200 hover:bg-indigo-100 hover:rounded-lg hover:font-bold">
+              <div className="group flex min-w-0 w-full items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 shadow-sm transition-colors hover:border-blue-200 hover:bg-blue-50/60 md:min-h-40 md:flex-col md:justify-center md:gap-2 md:px-3 md:py-5">
                 <Icon name="telephone.svg" />
                 <Link
                   href="tel:02168527"
-                  className="md:py-4 px-2 text-center text-reg"
+                  className="min-w-0 break-words px-2 text-center text-reg md:py-4"
                   aria-label="Telephone Number"
                 >
                   02168527
                 </Link>
               </div>
 
-              <div className="group grow shadow flex md:flex-col mb-2 py-2 items-center md:justify-center gap-2 sm:w-1/2 md:w-1/4 mx-1 w-[98%] bg-slate-200 hover:bg-indigo-100 hover:rounded-lg hover:font-bold">
+              <div className="group flex min-w-0 w-full items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 shadow-sm transition-colors hover:border-blue-200 hover:bg-blue-50/60 md:min-h-40 md:flex-col md:justify-center md:gap-2 md:px-3 md:py-5">
                 <Icon name="envelope.svg" />
-                <p className="md:py-4 px-2 text-center text-reg">
+                <p className="min-w-0 break-words px-2 text-center text-reg md:py-4">
                   info@iransiruba.com
                 </p>
               </div>
 
-              <div className="group grow shadow flex md:flex-col mb-2 py-2 items-center md:justify-center gap-2 sm:w-1/2 md:w-1/4 mx-1 w-[98%] bg-slate-200 hover:bg-indigo-100 hover:rounded-lg hover:font-bold">
+              <div className="group flex min-w-0 w-full items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 shadow-sm transition-colors hover:border-blue-200 hover:bg-blue-50/60 md:min-h-40 md:flex-col md:justify-center md:gap-2 md:px-3 md:py-5">
                 <Icon name="web.svg" />
-                <p className="md:py-4 px-2 text-center text-reg">
+                <p className="min-w-0 break-words px-2 text-center text-reg md:py-4">
                   <Link
                     href="https://iransiruba.com"
-                    className="md:py-4 px-2 text-center text-reg"
+                    className="break-words md:py-4"
                     aria-label="Home Page"
                   >
                     www.iransiruba.com

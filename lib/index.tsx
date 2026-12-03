@@ -1,11 +1,15 @@
-// import { machines as data1 } from "../app/data/machines";
-// import { machines } from "../../iransiriba- production14-2V1A   upgrade site - 02 SwiperJS - color/app/data/backup-machines";
 
-import { machines } from "@/app/data/machines";
-import { IfModelType } from "../utils/types";
+import { machines } from "@/app/data/backup-machines";
+import { IfMachineType, IfModelType } from "../utils/types";
+import { machines as downloadMachines } from "@/app/data/backup-machines";
 
 export function getData() {
+  // return downloadMachines;
   return machines;
+}
+
+export function getDownloadData() {
+  return downloadMachines;
 }
 
 //find values between two parentheses (...) in a string
@@ -21,8 +25,18 @@ export function removeHtmlTagsAndAttributes(input: string) {
 }
 
 export function getProductJsonLd(MachineId: string, ModelId: string) {
-  const machine = machines.find((item) => String(item.id) === String(MachineId));
-  const model = machine?.models.find((item) => item.id === ModelId) as IfModelType | undefined;
+  const machine = machines.find(
+    (item) => String(item.id) === String(MachineId)
+  ) as IfMachineType | undefined;
+
+  if (!machine) {
+    throw new Error(`Machine with ID ${MachineId} not found`);
+  }
+
+  const model = machine.models.find(
+    (item) => String(item.id) === String(ModelId)
+  ) as IfModelType | undefined;
+
   if (!model) {
     throw new Error(`Model with ID ${ModelId} not found`);
   }
@@ -30,9 +44,10 @@ export function getProductJsonLd(MachineId: string, ModelId: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `چرخ خیاطی صنعتی ${model.sub_category} مدل ${model.title} سیروبا`,
-    description: removeHtmlTagsAndAttributes(model.description).slice(0, 150),
-    image: `https://iransiruba.com/images/siruba-swing-machines/webp_${model.image}`,
+    name: model.title,
+    // name: `چرخ خیاطی صنعتی ${model?.sub_category && model?.sub_category} مدل ${model?.title} سیروبا`,
+    // description: removeHtmlTagsAndAttributes(model?.description).slice(0, 150),
+    // image: `https://iransiruba.com/images/siruba-swing-machines/webp_${model.image}`,
     brand: {
       "@type": "Brand",
       name: "سیروبا",
@@ -44,18 +59,18 @@ export function getProductJsonLd(MachineId: string, ModelId: string) {
       price: "0",
       itemCondition: "https://schema.org/NewCondition",
       availability: "https://schema.org/InStock",
-      url: `https://iransiruba.com/products/${machine?.category.toLowerCase()}/${model.title}/`,
+      // url: `https://iransiruba.com/products/${machine?.category.toLowerCase()}/${model.title}/`,
       seller: {
         "@type": "Organization",
         "name": "ایران سیروبا"
       },
     },
-    "sku": model.title,
-    "additionalProperty": (model.technical_specs ?? []).map((spec) => ({
-      "@type": "PropertyValue",
-      name: spec.label,
-      value: spec.value,
-    })),
+    // "sku": model.title,
+    // "additionalProperty": (model.technical_specs ?? []).map((spec) => ({
+    //   "@type": "PropertyValue",
+    //   name: spec.label,
+    //   value: spec.value,
+    // })),
   };
 }
 
@@ -73,9 +88,10 @@ export function getCategoryJsonLd(MachineId: string) {
     hasPart: machine?.models.map(model => {
       return {
         "@type": "Product",
-        name: `چرخ خیاطی صنعتی ${model.sub_category} ${model.title} سیروبا`,
-        url: `https://iransiruba.com/products/${machine.category.toLocaleLowerCase()}/${model.title.toLocaleLowerCase()}/`,
-        image: `https://iransiruba.com/images/siruba-swing-machines/${model.image}/`,
+        name: model.title,
+        // name: `چرخ خیاطی صنعتی ${model.sub_category} ${model.title} سیروبا`,
+        // url: `https://iransiruba.com/products/${machine.category.toLocaleLowerCase()}/${model.title.toLocaleLowerCase()}/`,
+        // image: `https://iransiruba.com/images/siruba-swing-machines/${model.image}/`,
         "brand": {
           "@type": "Brand",
           "name": "سیروبا"

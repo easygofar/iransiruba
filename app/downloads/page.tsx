@@ -8,7 +8,7 @@ import { sortBy } from "@/lib";
 
 import useNextBlurhash from "use-next-blurhash";
 import { IfMachineType } from "../../utils/types";
-import { getData } from "../../lib";
+import { getDownloadData } from "../../lib";
 import { getCategory } from "../../utils/functions";
 import Image from "next/image";
 
@@ -62,7 +62,7 @@ const jsonLd = {
 const renderMachineSections = async () => {
   // const { data } = await getData();
   // const machines = convertToJson(data);
-  const machines: any[] = getData();
+  const machines: any[] = getDownloadData();
   // machines.push(catalogues[0]);
 
   return sortBy(machines, ["id"]).map((m: IfMachineType) => (

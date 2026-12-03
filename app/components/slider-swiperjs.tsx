@@ -46,7 +46,7 @@ export default function SliderSwiperJs() {
         }}
         navigation={true}
         modules={[Autoplay, Pagination, Navigation]}
-        className="mySwiper"
+        className="mySwiper w-full min-w-0 max-w-full overflow-hidden"
       >
         <SwiperSlide className="relative">
           {/* <Image src={slide0} objectFit="contain" alt="چرخ راسته دوز 7200NM" /> */}

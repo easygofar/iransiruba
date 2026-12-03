@@ -46,8 +46,8 @@ const DetailImageDisplay = ({ image, subCategory, title, isTeaser, model }: Prop
   };
 
   return (
-    <section className="w-full mb-2 flex justify-center flex-col-reverse sm:rounded-lg gap-2 lg:flex-row-reverse">
-      <div className="flex lg:flex-col flex-row-reverse gap-2">
+    <section className="mb-2 flex w-full min-w-0 max-w-full flex-col-reverse justify-center gap-2 sm:rounded-lg lg:flex-row-reverse">
+      <div className="flex min-w-0 flex-row-reverse gap-2 lg:flex-col">
         {isTeaser && (
           <ButtonImage
             image={image}
@@ -58,7 +58,7 @@ const DetailImageDisplay = ({ image, subCategory, title, isTeaser, model }: Prop
         )}
         <ButtonImage image={image} title={title} onClick={handleClick} />
       </div>
-      <div className="relative flex justify-center w-full aspect-video border border-gray-400">
+      <div className="relative flex w-full min-w-0 max-w-full justify-center aspect-video border border-gray-400">
         {toggle ? (
           <DisplayMainImage image={image} title={title} subCategory={subCategory} />
         ) : (

@@ -13,7 +13,7 @@ const FunctionsTable = ({ fns }: { fns: string[] }) => {
 	};
 
 	const renderImage = () => {
-		if (image === "") {return null;}
+		if (image === "") { return null; }
 
 		return (
 			<div className="fixed top-0 left-0 z-[200] flex justify-center flex-col w-screen bg-white">
@@ -81,7 +81,7 @@ const FunctionsTable = ({ fns }: { fns: string[] }) => {
 				{fns.map(fn => (
 					<div
 						key={fn}
-						className="sm:w-[180px] sm:h-[280px] w-[130px] h-[190px] relative rounded-lg overflow-hidden border hover:ring-slate-300/50 hover:ring-1 hover:ring-offset-4 hover:cursor-pointer"
+						className="sm:w-[180px] sm:h-[280px] w-[130px] h-[190px] relative rounded-lg overflow-hidden border border-slate-300 hover:ring-slate-300/50 hover:ring-1 hover:ring-offset-4 hover:cursor-pointer"
 					>
 						<Image
 							onClick={() => handleImageClick(fn)}

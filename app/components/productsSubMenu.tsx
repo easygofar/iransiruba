@@ -27,7 +27,7 @@ export default async function ProductSubMenu({
     <li
       key={m.id} //md:transition-none
       className={`table border-b border-slate-200 py-[0.2rem] bg-white hover:bg-slate-200 hover:font-bold ${m.models.length > 1
-        ? "relative md:hover:border-t-slate-200 hover:border-t-slate-300 "
+        ? "relative md:hover:border-t-slate-200 hover:border-t-slate-300 w-full"
         : ""
         }`}
     >

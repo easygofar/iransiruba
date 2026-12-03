@@ -1,4 +1,4 @@
-import { More } from "./menu/signs";
+import { Left } from "./menu/signs";
 
 interface Props {
   farsi: string;
@@ -8,14 +8,14 @@ interface Props {
 function MobileSubMenuHeadNoLink({ farsi, handleProductMouseOver }: Props) {
   return (
     <span
-      className="flex items-center h-full grow hover:transition-all duration-300"
+      className="flex items-center justify-between w-full min-w-0 h-full hover:transition-all duration-300"
       onClick={(e) => {
         handleProductMouseOver(e);
       }}
     >
-      <span>{farsi}</span>
-      <span className="icon more md:hidden block mx-1 w-2 h-2 left-[10px] absolute pointer-events-none">
-        <More />
+      <span className="min-w-0">{farsi}</span>
+      <span className="icon more md:hidden flex shrink-0 mx-1 pointer-events-none">
+        <Left />
       </span>
     </span>
   );

@@ -146,7 +146,7 @@ const ProductCategory = async ({
         <section className="sm:px-4 md:w-full">
           {machine[0].general_description.length ? (
             <section className="sm:mb-8 mb-4">
-              <h2 className="font-bold text-sm sm:text-reg pb-4">توضیحات</h2>
+              <h2 className="font-bold text-sm sm:text-lg pb-4">تـوضیحات</h2>
               {machine[0].general_description.map(
                 (text: string, index: number) => (
                   <p key={index} className="text-sm sm:text-reg pb-4">
